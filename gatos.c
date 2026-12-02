@@ -311,7 +311,7 @@ void proc_estadisticas(const char *owner) {
 void win(void) {
     FILE *f = fopen("./flag.txt", "r");
 
-    printf("MIAU NIGA\n");
+    printf("MIAU\n");
 
     int c;
     while ((c = fgetc(f)) != EOF) {
