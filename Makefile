@@ -1,14 +1,5 @@
-CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -O0 -g -fno-stack-protector -no-pie
-LDFLAGS = -no-pie
-OBJ = main.o ui.o usuarios.o gatos.o
-
-gatos: $(OBJ)
-	$(CC) $(LDFLAGS) -o $@ $(OBJ)
-
-$(OBJ): config.h ui.h usuarios.h gatos.h
+gatos: main.c ui.c usuarios.c gatos.c config.h ui.h usuarios.h gatos.h
+	gcc -std=c11 -Wall -Wextra -O0 -g -fno-stack-protector -no-pie main.c ui.c usuarios.c gatos.c -o gatos
 
 clean:
-	rm -f $(OBJ) gatos
-
-.PHONY: clean
+	rm -f gatos
