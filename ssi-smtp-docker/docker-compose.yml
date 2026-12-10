@@ -1,0 +1,7 @@
+services:
+  smtp-lab:
+    image: ssi/smtp-lab
+    build: .
+    container_name: smtp-lab
+    network_mode: host
+    restart: unless-stopped

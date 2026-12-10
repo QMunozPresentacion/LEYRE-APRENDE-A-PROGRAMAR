@@ -72,6 +72,7 @@ class MetasploitModule < Msf::Exploit::Remote
 
     handler
 
-    Rex.sleep(8)
+    # esperamos a que termine de descargarse la stage de Meterpreter
+    Rex.sleep(20)
   end
 end
